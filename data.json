@@ -547,7 +547,7 @@
   "desc": "現状（INPUT）→BRAND→理想（OUTPUT）と、問題（INSIGHT）→ISSUE→社会問題（SOCIAL）を上下に、WHY・MIND・CORE VALUE・理念・VISIONを横一線に並べる全体設計シート（例：「作る人を増やす」）。",
   "img": "img/c951.jpg",
   "order": 52,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "c68",
@@ -558,7 +558,7 @@
   "desc": "手段（聞く・デザイン・まとめる）から、相手の価値を定義できる→問題の本質を見つけられる→ヒアリングから問題を解決するブランディングまで、どんな価値が生まれるかを階段で示す。",
   "img": "img/c68.jpg",
   "order": 53,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "c19",
@@ -569,7 +569,7 @@
   "desc": "①FIRST CUSTOMER→②問題の深掘り→③問題の本質→④価値観の逆転→⑤問題が解決した状態→⑥CUSTOMERへと、V字で個人の問題を社会の問題に広げる（例：補聴器＝障がい→メガネ）。",
   "img": "img/c19.jpg",
   "order": 54,
-  "tag": "CBO, 原体験ドリブン"
+  "tag": "CBO, 原体験ドリブン, STARTUP NOTE"
  },
  {
   "id": "c18",
@@ -745,7 +745,7 @@
   "desc": "「いくらやっても儲からない」（縮小市場×競合が多い）、「圧倒的なポジション」（成長市場×競合が少ない×独自の価値）、そこに単価の高さを掛けた「やればやるほど儲かるポジション」を区別し、VISION POSITIONへ向かう。",
   "img": "img/c752.jpg",
   "order": 70,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "c950",
@@ -767,7 +767,7 @@
   "desc": "問い（何をすべきか）→手段→成果（何ができたか）の六角形で、廃棄・機会・集中・目標・貢献・価値・ナレッジを整理し、やるべきことに集中する。",
   "img": "img/c415.jpg",
   "order": 72,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "c523",
@@ -778,7 +778,7 @@
   "desc": "未認知からTOUCH POINT→LIKE→LOVE→¥→LIFEへ。PRODUCT（提供できる手段）とCUSTOMER（相手が感じたい価値）を左右に並べ、問題の深さと関係の長さで顧客を育てる。",
   "img": "img/c523.jpg",
   "order": 73,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "c161",
@@ -1746,7 +1746,7 @@
   "desc": "課題→問題→リーチ可能な市場→ターゲット市場→狙う最大分母の市場へ円を広げ、市場規模・顧客数・占有率・売上規模を表で検証する。",
   "img": "img/d445.jpg",
   "order": 161,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "d455",
@@ -1922,7 +1922,7 @@
   "desc": "会員制ビジネスモデル（to C）を、リーチ数・クリック率・新規登録・継続率・有料会員率×単価に分解し、KGI（月売上）まで計算する。",
   "img": "img/d638.jpg",
   "order": 177,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "d669",
@@ -2098,7 +2098,7 @@
   "desc": "ブランド認知がない状態から、WEB広告（SEM・SEO・ディスプレイ・リターゲティング）・SNS・リアルイベントで公式サイト／ECへ流し、問い合わせにつなげる。",
   "img": "img/d633.jpg",
   "order": 193,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "d675",
@@ -2109,7 +2109,7 @@
   "desc": "ユーザーの「期待」と、自分のリソースで出せる「成果」をマネジメントする。手段・期待・リソース・時間・成果物と、体験・期待・コンバージョン・KPIを並べる。",
   "img": "img/d675.jpg",
   "order": 194,
-  "tag": "CBO"
+  "tag": "CBO, STARTUP NOTE"
  },
  {
   "id": "d671",
@@ -2132,5 +2132,335 @@
   "img": "img/d806.jpg",
   "order": 196,
   "tag": "CBO"
+ },
+ {
+  "id": "d10",
+  "name": "問いと存在意義",
+  "st": "p",
+  "orig": "CBO スライド10",
+  "type": "原体験・ストーリー",
+  "desc": "原体験から生まれる「思い（自分の）」と、ビジョンに向かう「想い（他者へ）」の重なりに、新しい価値が生まれる「和感」がある。そこを『問い』と『存在意義』として捉える。",
+  "img": "img/d10.jpg",
+  "order": 197,
+  "tag": "CBO"
+ },
+ {
+  "id": "d30",
+  "name": "ぶっとびマップ（CBOの全体像）",
+  "st": "p",
+  "orig": "CBO スライド30",
+  "type": "ブランド戦略",
+  "desc": "原体験・問題・理念・VISION・MISSIONの円環と、CBOが担う「資質：なぜ」「抽象度・解像度・時間軸」を並べ、BUTTOBI＝ぶっとんだ人を増やす全体像。",
+  "img": "img/d30.jpg",
+  "order": 198,
+  "tag": "CBO"
+ },
+ {
+  "id": "d413",
+  "name": "原体験から公理への展開図",
+  "st": "p",
+  "orig": "CBO スライド413",
+  "type": "原体験・ストーリー",
+  "desc": "0〜3才の原体験と親から受けた価値観・関係性・固定観念を起点に、問題の深堀→問題の本質→同じ原体験の人が増えていく→同じ問題を抱えた人が増えた社会、と広げ、思い・理念単位からVISIONへつなぐ。",
+  "img": "img/d413.jpg",
+  "order": 199,
+  "tag": "CBO"
+ },
+ {
+  "id": "d458",
+  "name": "カルチャーの方程式",
+  "st": "p",
+  "orig": "CBO スライド458（459〜463も同系統）",
+  "type": "組織・カルチャー",
+  "desc": "採用×教育×制度×評価×仕組み×体制＝カルチャー。カルチャーはこれらの掛け算でできる。",
+  "img": "img/d458.jpg",
+  "order": 200,
+  "tag": "CBO"
+ },
+ {
+  "id": "d617",
+  "name": "MUST DO／MUST NOT",
+  "st": "p",
+  "orig": "CBO スライド617（618も同系統）",
+  "type": "組織・カルチャー",
+  "desc": "価値ごとに「絶対やること」と「絶対やらないこと」を書き出し、らしさを行動のルールに落とす表。",
+  "img": "img/d617.jpg",
+  "order": 201,
+  "tag": "CBO"
+ },
+ {
+  "id": "d745",
+  "name": "ガバナンスの歴史（何をもって統合するか）",
+  "st": "p",
+  "orig": "CBO スライド745（746も同系統）",
+  "type": "組織・カルチャー",
+  "desc": "古代帝国・ポリス・共和制ローマ・教会・絶対王政・近代市民国家・資本主義と、統治する側とされる側の移り変わりから、「何をもって統合し、治めるか」を考える。",
+  "img": "img/d745.jpg",
+  "order": 202,
+  "tag": "CBO"
+ },
+ {
+  "id": "s4",
+  "name": "STARTUP NOTE 全体構成",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド4（1も同じ）",
+  "type": "事業開発",
+  "desc": "1）VISUAL HACK（USER EXPERIENCE／MOOK／PROMOTION）→2）USER INSITE（SOCIAL VALUE／USER EXPECTATION）→3）BUSINESS PLAN（MARKET／SALES／CACHE POINT）→4）COMPANY（WAY MANAGEMENT／CUSTOMER VALUE）の順でスタートアップを組み立てるワークシート集の全体図。",
+  "img": "img/s4.jpg",
+  "order": 203,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s3",
+  "name": "WAY MANAGEMENT（8つの問い）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド3",
+  "type": "原体験・ストーリー",
+  "desc": "思い→原体験→ビジョン→理念→ゴール→コアバリュー→ミッション→パブリックリレーションの順に問いに答え、最後に手段を定義する。",
+  "img": "img/s3.jpg",
+  "order": 204,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s7",
+  "name": "USER EXPERIENCE シート",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド7「1-1.USER EXPERIENCE」（6も同じ）",
+  "type": "事業開発",
+  "desc": "WHO・WHEN・TIMEを決め、ユーザーが何をしていて、何を考え、どんな感情で、どんな問題を抱えているか、どうなるのがベストかをイラストと一緒に描く。",
+  "img": "img/s7.jpg",
+  "order": 205,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s9",
+  "name": "MOOK（PRODUCT）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド9「1-2.MOOK(PRODUCT)」（8も同じ）",
+  "type": "事業開発",
+  "desc": "①ダレに②コアバリュー③キャッチコピー④サービス名を決め、PROBLEM・FUNCTION・EMOTIONを押さえて、アプリ・WEB・プロダクトの手描きモックをつくる。",
+  "img": "img/s9.jpg",
+  "order": 206,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s11",
+  "name": "PROMOTION（広告モック）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド11「1-3.PROMOTION」（10も同じ）",
+  "type": "事業開発",
+  "desc": "ダレが・どこで・何時に広告に触れるかを決め、タッチポイント・考えること・感情・行動・コンバージョンを想定して、広告の見え方を描く。",
+  "img": "img/s11.jpg",
+  "order": 207,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s15",
+  "name": "SOCIAL VALUE（顧客ステージ版）",
+  "st": "p",
+  "orig": "STARTUP NOTE スライド15「2-1.SOCIAL VALUE」",
+  "type": "ブランド戦略",
+  "desc": "「個人の問題」を「社会問題」にスケールさせるV字に、未認知→認知→見込み→トライアル→利用者→顧客→常連客→ファースト・イノベーターの顧客ステージを重ねる。",
+  "img": "img/s15.jpg",
+  "order": 208,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s16",
+  "name": "USER MOTIVATION",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド16「2-2.USER MOTIVATION」",
+  "type": "事業開発",
+  "desc": "①WHO（ターゲット）②PROBLEM③INSIGHT（WHYを5段階）④SOLVING⑤MOTIVATIONの曲線⑥PROMOTIONで、ユーザーの動機の上がり下がりを描く。",
+  "img": "img/s16.jpg",
+  "order": 209,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s18",
+  "name": "USER EXPECTATION（期待と価値の往復）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド18「2-3.USER EXPECTATION」（17も同じ）",
+  "type": "事業開発",
+  "desc": "MYとCUSTOMERの間で、期待する価値→リソース→成果物→感じる価値→期待する価値と往復させ、お互いの期待が満たされているかを確かめる。",
+  "img": "img/s18.jpg",
+  "order": 210,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s20",
+  "name": "PUBLIC RELATION（企業と社会の関係設計）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド20「3-1.PUBLIC RELATION」",
+  "type": "ブランド戦略",
+  "desc": "企業（思い・原体験・サービス）と社会（顧客・ビジョン）の間で、問題レベル①〜⑤ごとの手段と感情を「一番大事な価値」でつなぎ、旧コンセプト→新コンセプトのストーリーにする。",
+  "img": "img/s20.jpg",
+  "order": 211,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s21",
+  "name": "MESSAGE（訴求の3段階）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド21「3-2.MESSAGE」",
+  "type": "ブランド戦略",
+  "desc": "未認知から、①ブランド認知（理念訴求・表示回数）②エンゲージメント（関係性訴求・クリック数）③キャンペーン（ベネフィット訴求・コンバージョン）を重ねて、売上・コミュニティ・ブランド認知の在りたい状態へ。",
+  "img": "img/s21.jpg",
+  "order": 212,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s25",
+  "name": "MARKET（現状→VISIONの成長線）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド25「4-2.MARKET」",
+  "type": "経営・事業",
+  "desc": "2015年の現状から3ヶ月・6ヶ月・3年・15年の節目で、市場マクロ・市場ミクロ・ターゲットを書き込み、STARTUPからVISIONへの成長線を引く。",
+  "img": "img/s25.jpg",
+  "order": 213,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s27",
+  "name": "KGI/KPIツリー",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド27「4-3.KGI/KPI」",
+  "type": "経営・事業",
+  "desc": "講座×単価×回数のようにKPIを掛け合わせて、月10万などのKGIまでツリー状に分解する（料理教室・エクササイズの例）。",
+  "img": "img/s27.jpg",
+  "order": 214,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s30",
+  "name": "問題の本質ツリー（原因分解）",
+  "st": "p",
+  "orig": "STARTUP NOTE スライド30",
+  "type": "思考法",
+  "desc": "意識に見えている「問題」から原因を何層にも分解し、無意識にある「問題の本質」までたどる。",
+  "img": "img/s30.jpg",
+  "order": 215,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s31",
+  "name": "PRESS RELEASE",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド31「1-4.PRESS RELEASE」",
+  "type": "ブランド戦略",
+  "desc": "TITLE・CATCHCOPY・SUMMARY・PROBLEM・SOLUTION・COMMENT・HOW TO・RESPONSE・GOALの構成と、ダレに対して・なぜ・どう説明し・相手がどう思うか（BUZZ）を1枚で考える。",
+  "img": "img/s31.jpg",
+  "order": 216,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s35",
+  "name": "CACHE POINT（キャッシュポイント設計）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド35「3-3.CACHE POINT」（36も同系統）",
+  "type": "経営・事業",
+  "desc": "STARTUP・to B・SMALL BUSINESSなど事業の型ごとに、KPI（個数・単価・会員数・有料会員率）→KGI（売上）とキャッシュポイントの位置を、時間と売上の伸び方で比べる。",
+  "img": "img/s35.jpg",
+  "order": 217,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s37",
+  "name": "GROWTH DESIGN",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド37",
+  "type": "経営・事業",
+  "desc": "単価が低い個人から単価が高い会社へ、ポジショニング①→②と段階を踏んで、STARTUPからVISIONへ成長する道筋を描く。",
+  "img": "img/s37.jpg",
+  "order": 218,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s39",
+  "name": "関係者の4つの円（参加者・企業・事務局・実行委員会）",
+  "st": "p",
+  "orig": "STARTUP NOTE スライド39",
+  "type": "組織・カルチャー",
+  "desc": "イベントやプロジェクトの関係者を、参加者・企業・事務局・実行委員会の4つの円に分けて、それぞれの関係を考える。",
+  "img": "img/s39.jpg",
+  "order": 219,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s41",
+  "name": "WAY MANAGEMENT（STATUS／COMMIT）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド41「3-1.WAY MANAGEMENT」（40も同じ）",
+  "type": "原体験・ストーリー",
+  "desc": "STATUS側（OBJECTIVE・MIND・EXPERIENCE・WHO・PROBLEM）とCOMMIT側（VISION・GOAL・MISSION・POLICY・ACTION）を、人型の左右に並べて問いに答える。",
+  "img": "img/s41.jpg",
+  "order": 220,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s43",
+  "name": "GRAND DESIGN（インターナル／エクスターナル版）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド43",
+  "type": "ブランド戦略",
+  "desc": "GRAND DESIGNに、インターナル（MIND・POLICY・CORE VALUE）とエクスターナル（PRODUCT・CI/VI・TOUCH POINT）の層と、ACTION・GOAL・NEGATIVE／POSITIVEを加えた発展版。",
+  "img": "img/s43.jpg",
+  "order": 221,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s44",
+  "name": "SALES（ポジション×SWOT）",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド44「3-1.SALES」",
+  "type": "経営・事業",
+  "desc": "創業前→スタートアップ→グロースレーター→上場後の時間軸に年ごとの売上を置き、機会・脅威・強み・弱みを見ながら、POSITIONとアイデンティティを段階的に上げる。",
+  "img": "img/s44.jpg",
+  "order": 222,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s45",
+  "name": "ブランド知覚価値の構造",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド45「1-1.ブランド知覚価値の構造」（47も同系統）",
+  "type": "ブランド戦略",
+  "desc": "人（創業者）の思い・原体験・背景→法人（会社）のパーソナリティ・ビジョン・理念・ゴール・ミッション・コアバリュー→人（社員／ターゲット）の現状・問題・問題の本質へ。ブランド主語と生活者主語の知覚価値をつなぐ。",
+  "img": "img/s45.jpg",
+  "order": 223,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s46",
+  "name": "法人の存在価値",
+  "st": "k",
+  "orig": "STARTUP NOTE スライド46「1-1.法人の存在価値」",
+  "type": "組織・カルチャー",
+  "desc": "創業者の思い・原体験・背景・エビデンスから、法人のパーソナリティ・ビジョン・理念・ゴール・ミッション・コアバリューへ、さらに社員のビジョン・ミッション・コアバリュー・ポリシー・ルールへと渡していく。",
+  "img": "img/s46.jpg",
+  "order": 224,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s50",
+  "name": "ユーザー体験のINPUT→PROCESS→OUTPUT",
+  "st": "p",
+  "orig": "STARTUP NOTE スライド50「1-1.USER EXPERIENCE」（48・49も同系統）",
+  "type": "ブランド戦略",
+  "desc": "企業名・シンボル・5感の刺激（INPUT）が、感情・思考・判断（PROCESS）を経て、購入・認識・来店などの行動（OUTPUT）になる流れを描く（スターバックスの例）。",
+  "img": "img/s50.jpg",
+  "order": 225,
+  "tag": "STARTUP NOTE"
+ },
+ {
+  "id": "s55",
+  "name": "MVP設計シート",
+  "st": "p",
+  "orig": "STARTUP NOTE スライド55「2-3.USER EXPERIENCE」",
+  "type": "事業開発",
+  "desc": "PRODUCTのPROBLEMとSOLVINGを決め、FOR EXAMPLE・MVP・MOOK・USER EXPERIENCE・FEEDBACKを①〜③の案ごとに並べて検証する。",
+  "img": "img/s55.jpg",
+  "order": 226,
+  "tag": "STARTUP NOTE"
  }
 ]
