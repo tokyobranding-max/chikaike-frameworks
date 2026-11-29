@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チカイケの頭の中 フレームワーク一覧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 作り手の思考の棚卸し。静かで、図が主役。
+   IDEA: Miroボードから切り出した「図版カタログ」— 書き足していける収蔵品目録
+   PICTURE: 各行の実際のボード図版（クリックで拡大）
+   COLOUR and TYPE: ボードと同じ白×墨黒×朱（#e8502f）。Zen Kaku Gothic New
+   LAYOUT: 見出し＋追加ボタン＋種類フィルタ、その下に1枚の表（番号・図版・名前・種類・中身） */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#efefef);--sub:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#2e2e2e);--red:#e8502f;--chip:light-dark(#f3f3f3,#222);--panel:light-dark(#fff,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header{border-bottom:3px solid var(--ink)}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.1;margin:0 0 12px;font-weight:900;text-wrap:balance}
+.lead{color:var(--sub);margin:0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:20px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px}
+.stats b{font-size:28px;font-weight:900;margin-right:4px}
+.status{font-size:13px;color:var(--sub)}
+.btn{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.filters button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--sub);text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid var(--ink)}
+td{padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.no{font-weight:900;font-size:20px;width:3em;color:var(--sub);text-align:right}
+td.pic{width:300px}
+.thumb{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;border-radius:4px;overflow:hidden}
+.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.noimg{display:grid;place-items:center;aspect-ratio:4/3;border:1px dashed var(--line);border-radius:4px;color:var(--sub);font-size:13px}
+.namebox{display:flex;align-items:flex-start;gap:6px}
+.name{font-size:18px;font-weight:900;line-height:1.35;margin:0 0 6px;flex:1}
+.name input{font:inherit;width:100%;padding:4px 6px;border:1px solid var(--red);border-radius:4px;background:var(--panel);color:var(--ink)}
+.icon{flex:none;font:inherit;font-size:13px;min-height:32px;min-width:44px;padding:2px 8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:4px;cursor:pointer}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:3px;margin-right:6px;white-space:nowrap}
+.tag.k{background:var(--ink);color:var(--bg)}
+.tag.p{border:1px solid var(--red);color:var(--red)}
+.tag.d{background:var(--red);color:#fff}
+.orig{font-size:13px;color:var(--sub)}
+.tg{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--red)}
+.flab{align-self:center;font-size:13px;color:var(--sub);margin-right:4px}
+#tagf:empty{display:none}
+.rowedit{margin-top:10px}
+td.type{white-space:nowrap;font-size:14px;width:8.5em}
+td.desc{font-size:15px}
+.note{font-size:13px;color:var(--sub);margin-top:24px}
+dialog{border:0;padding:0;border-radius:8px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+#zoom{max-width:96vw;max-height:94vh;background:#fff}
+#zoom img{display:block;max-width:96vw;max-height:86vh}
+#zoom p{margin:0;padding:10px 14px;color:#141414;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center}
+#zoom button{font:inherit;min-height:40px;min-width:44px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer;color:#141414}
+#edit{width:min(640px,94vw)}
+#edit form{padding:22px;display:grid;gap:14px}
+#edit h2{margin:0;font-size:22px;font-weight:900}
+label{display:grid;gap:4px;font-size:14px;font-weight:700}
+input[type=text],textarea,select{font:inherit;font-size:16px;font-weight:400;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+.radios{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:400}
+.radios label{display:flex;align-items:center;gap:6px;font-weight:400;min-height:32px}
+.drop{border:1px dashed var(--sub);border-radius:6px;padding:12px;display:grid;gap:8px;font-size:13px;color:var(--sub);font-weight:400}
+.drop img{max-height:160px;max-width:100%;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.actions div{display:flex;gap:10px}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+@media(max-width:820px){td.pic{width:200px}}
+@media(max-width:600px){
+ table{font-size:13px}thead{display:none}
+ tr{display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:0}td.no{grid-row:span 4;text-align:left;font-size:16px}
+ td.pic{width:auto}td.type{white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){.thumb img{transition:transform .25s}.thumb:hover img{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <h1>チカイケの頭の中：フレームワーク一覧</h1>
+ <p class="lead">Miroボード「チカイケの頭の中」、CBO育成講座、原体験ジャーニーの資料から、フレームワークを1つの表にまとめた目録です。タグや種類で絞り込めます。図をクリックすると拡大します。</p>
+ <div class="bar">
+  <div class="stats" id="stats"></div>
+  <button class="btn" id="add" hidden>＋ フレームワークを追加</button>
+  <span class="status" id="status"></span>
+ </div>
+ <div class="filters" id="tagf" role="group" aria-label="タグで絞り込み"></div>
+ <div class="filters" id="filters" role="group" aria-label="種類で絞り込み"></div>
+</header>
+<main class="band">
+ <table>
+  <thead><tr><th>No.</th><th>図</th><th>名前</th><th>種類</th><th>中身</th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+ <p class="note">名前の区分：「既存名」はボード上のタイトル、「仮名」は仮につけた名前、「決定名」はこのページで名前を決めたものです。</p>
+</main>
+
+<dialog id="zoom"><img id="zimg" alt=""><p><span id="zcap"></span><button id="zclose" aria-label="閉じる">×</button></p></dialog>
+
+<dialog id="edit">
+ <form id="form" method="dialog">
+  <h2 id="ftitle">フレームワークを追加</h2>
+  <label>名前<input type="text" id="fname" required maxlength="80"></label>
+  <div><span style="font-size:14px;font-weight:700">名前の区分</span>
+   <div class="radios">
+    <label><input type="radio" name="st" value="d">決定名</label>
+    <label><input type="radio" name="st" value="p">仮名</label>
+    <label><input type="radio" name="st" value="k">既存名</label>
+   </div></div>
+  <label>種類<input type="text" id="ftype" list="typelist" required maxlength="40" placeholder="例：ブランド戦略"></label>
+  <datalist id="typelist"></datalist>
+  <label>中身<textarea id="fdesc" maxlength="1200" placeholder="どんな図で、何に使うか"></textarea></label>
+  <label>タグ（任意）<input type="text" id="ftag" list="taglist" maxlength="30" placeholder="例：CBO, 原体験ドリブン（複数はカンマ区切り）"></label>
+  <datalist id="taglist"></datalist>
+  <label>元の名前・場所（任意）<input type="text" id="forig" maxlength="80" placeholder="例：Frame 17／スライド37"></label>
+  <div class="drop" id="drop">
+   <span id="droptxt">図：画像ファイルを選ぶか、この欄をクリックしてから画像を貼り付け（⌘V）</span>
+   <img id="fprev" alt="" hidden>
+   <input type="file" id="ffile" accept="image/*">
+  </div>
+  <p class="err" id="ferr"></p>
+  <div class="actions">
+   <button type="button" class="btn danger" id="fdel" hidden>削除</button>
+   <div><button type="button" class="btn ghost" id="fcancel">キャンセル</button><button type="submit" class="btn" id="fsave">保存</button></div>
+  </div>
+ </form>
+</dialog>
+
+<script>
+{
+const DATA=[{"id": "f136", "name": "ブランド戦略MAP", "st": "k", "orig": "", "type": "ブランド戦略", "desc": "SI（サービス）・BI（ブランド）・CI（法人）・CI（CEO個人）の4層それぞれを、WHY／MI／VI／BX／HR／PR／MISSIONで埋めていく。現状と課題から「差別化された状態」「やればやるほど儲かる状態」へ進む、60分の診断シート。", "img": "img/f136.jpg", "order": 1, "tag": ""}, {"id": "f53", "name": "コーポレートブランディング全体設計", "st": "k", "orig": "コーポレートブランディング", "type": "ブランド戦略", "desc": "初回ヒアリング（入口の期待値→ギャップ→出口）から、CEO・CI・BI・SIの整理、インナー／アウターブランディング、採用ブランディングまでを年間で進める設計図。", "img": "img/f53.jpg", "order": 2, "tag": ""}, {"id": "f37", "name": "パーパスベース", "st": "k", "orig": "", "type": "ブランド戦略", "desc": "ヒアリング→ストーリー→コミュニケーション設定→ミッション／ビジョン設定までを、CEO・事業・コーポレートの3層で横に流していく設計フロー。", "img": "img/f37.jpg", "order": 3, "tag": ""}, {"id": "f48", "name": "独自ポジション・マンダラ", "st": "p", "orig": "Frame 17 ほか", "type": "ブランド戦略", "desc": "中心に「お金に結びつく市場での独自ポジション」を置き、CEOの原体験・サービス・to C／to B／to 社会・ブランド体験で囲む。「なぜやるか × 独自価値 × 自分だからのメッセージ」。", "img": "img/f48.jpg", "order": 4, "tag": ""}, {"id": "f143", "name": "ブランディングは紐付け", "st": "k", "orig": "", "type": "ブランド戦略", "desc": "名前・肩書き・部署・社名・理念を、抽象度の高い順に並べ直して語る自己紹介の型。人に話せて「何を頼めばいいかわかる」状態にする。", "img": "img/f143.jpg", "order": 5, "tag": ""}, {"id": "f9", "name": "存在意義ギャップマップ", "st": "p", "orig": "Frame 32", "type": "ブランド戦略", "desc": "「結局、何の会社なのか」という存在意義と、VISION・理念・MISSIONの間のギャップを課題として捉え、CEOから後方支援、インナー（HR）とアウター（PR）までを一枚に並べる。", "img": "img/f9.jpg", "order": 6, "tag": ""}, {"id": "f42", "name": "WHY STORY MAP", "st": "k", "orig": "", "type": "原体験・ストーリー", "desc": "社名の由来、創業者像、独自の原体験、CORE VALUE、50年後の姿、MISSION／VISIONを1枚で語る。「思い／原体験 × 好きな事 × ニッチな成長市場 ＝ 圧倒的な価値」。", "img": "img/f42.jpg", "order": 7, "tag": ""}, {"id": "f47", "name": "4層WHYストーリー", "st": "p", "orig": "創業者ストーリーについて", "type": "原体験・ストーリー", "desc": "サービス／ブランド／コーポレート／創業者の4層それぞれのWHYを、MI・VI・BX・HR・PRに展開する。右端は「誰を笑顔にしたいか」。", "img": "img/f47.jpg", "order": 8, "tag": ""}, {"id": "f27", "name": "原体験ライフライン", "st": "p", "orig": "フレーム 1", "type": "原体験・ストーリー", "desc": "生まれてから死ぬまでを、インプット（小さい頃に見ていた世界、親からもらったもの）→個人→会社（VISION／理念／MISSION）→社会と流して描く。", "img": "img/f27.jpg", "order": 9, "tag": ""}, {"id": "f66", "name": "存在意義ベン図", "st": "p", "orig": "自分の存在意義について", "type": "原体験・ストーリー", "desc": "「自分が存在する世界」と「存在しない世界」の差分こそが、自分が存在する意義だと示す図。", "img": "img/f66.jpg", "order": 10, "tag": ""}, {"id": "f103", "name": "ぶっとび化サイクル", "st": "p", "orig": "チカイケ秀夫", "type": "原体験・ストーリー", "desc": "CBOの提供プロセス。①ヒアリング→②ビジュアル化→③フレームワーク化を回して「ぶっとび化」する。原体験を追体験できるようにして熱量を生む。", "img": "img/f103.jpg", "order": 11, "tag": ""}, {"id": "f61", "name": "熱量循環モデル", "st": "p", "orig": "Copy of チカイケ秀夫（複数）", "type": "組織・カルチャー", "desc": "熱量の元となる原体験を源泉にCEOが core Value を体験①②③で回し、社員・利用者・顧客の側でも価値が再生産される。メンバーごとの版が複数ある。", "img": "img/f61.jpg", "order": 12, "tag": "原体験ドリブン"}, {"id": "f52", "name": "フラクタル組織", "st": "k", "orig": "", "type": "組織・カルチャー", "desc": "CEOの原体験・思い・好きな事が、事業・組織・文化・MVVへ自己相似的に広がる構造。バリュー①②③とカルチャーマッチで採用・退職を判断する。", "img": "img/f52.jpg", "order": 13, "tag": ""}, {"id": "f14", "name": "熱量スケールモデル", "st": "p", "orig": "フレーム 18", "type": "組織・カルチャー", "desc": "CEOの熱量が個人化→チーム化→プロジェクト化を経てVISIONへ向かう流れ。熱量が拡散すると複雑化→カオス→形骸化→崩壊に進む。", "img": "img/f14.jpg", "order": 14, "tag": ""}, {"id": "f75", "name": "経営者コア・地殻モデル", "st": "p", "orig": "Copy of チカイケ秀夫", "type": "組織・カルチャー", "desc": "地球の断面にたとえた組織図。経営者の原体験＝CORE VALUEが核、内殻がVALUE（会社）、外殻が社内活動、地表が企業活動。カルチャーフィットの深さを表す。", "img": "img/f75.jpg", "order": 15, "tag": "原体験ドリブン"}, {"id": "f108", "name": "カルチャー生成ステップ", "st": "p", "orig": "New frame", "type": "組織・カルチャー", "desc": "問題＝原体験からコアバリュー（願い／思い）を取り出し、文化（テキスト化）→伝統（仕組み化）→祭事（体験）へと育てる。", "img": "img/f108.jpg", "order": 16, "tag": ""}, {"id": "f26", "name": "社内大学構想", "st": "k", "orig": "", "type": "組織・カルチャー", "desc": "「会社は社会の公器、社員は社会の一員」。利益＝公益、スキル＝サービス、社員＝社会人、思想＝ビジョンとして、会社とステークホルダーをつなぐ。", "img": "img/f26.jpg", "order": 17, "tag": ""}, {"id": "f29", "name": "学会・コミュニティ設計", "st": "p", "orig": "Frame 26", "type": "組織・カルチャー", "desc": "理事／委員会／会員のピラミッドから、コアメンバー→ファン→サロン（体験の場）へと広げ、ブランドが「公理」になるまでの成長図。", "img": "img/f29.jpg", "order": 18, "tag": ""}, {"id": "f73", "name": "キャリアパス（山登り）", "st": "k", "orig": "企業内でのキャリアパス", "type": "組織・カルチャー", "desc": "プレイヤー→リーダー→マネージャー→役員を、山登りのような三角形で示す。", "img": "img/f73.jpg", "order": 19, "tag": ""}, {"id": "f146", "name": "理想の状態の確認（理想1H）", "st": "k", "orig": "テンプレート 理想(1H) ほか日付版", "type": "経営・事業", "desc": "「理想」「戦術→作戦→戦略→経営→CEO（固定観念）→後方支援」「課題→問題の本質」の3列を掘る30分ワーク。日付ごとの実施版が複数ある。", "img": "img/f146.jpg", "order": 20, "tag": ""}, {"id": "f135", "name": "CEO集中・経営計画シート", "st": "p", "orig": "無題フレーム", "type": "経営・事業", "desc": "「CEOが一番価値発揮できる事」を起点に、経営・戦略・作戦・戦術・後方支援を、仕組み／体制（役職）／人数／資金に落とし込む。", "img": "img/f135.jpg", "order": 21, "tag": ""}, {"id": "f5", "name": "CEO／経営分離ピラミッド", "st": "p", "orig": "Frame 2", "type": "経営・事業", "desc": "創業者の思いと経営（マネジメント）を分ける。WHY→事業／ブランド→プロジェクト→タスクのピラミッドに、100万→1000万→1億の段階を重ねる。", "img": "img/f5.jpg", "order": 22, "tag": ""}, {"id": "f4", "name": "単価3倍ブレイクスルー", "st": "p", "orig": "Frame 36", "type": "経営・事業", "desc": "プレイヤーのままでは再投資できない。単価を3倍にすれば投資ができ、成長スパイラルに入れる、という対比図。", "img": "img/f4.jpg", "order": 23, "tag": ""}, {"id": "f35", "name": "クリエイティブ・フィールド", "st": "k", "orig": "Frame 2（図中の見出し）", "type": "経営・事業", "desc": "CEOを創造性の源泉（ソース）とし、新しい目的と課題解決のイニシアチブで「CEOが想像できる最大の世界」＝VISIONへ向かう。", "img": "img/f35.jpg", "order": 24, "tag": ""}, {"id": "f78", "name": "DX＝D×X→VISION", "st": "p", "orig": "Copy of チカイケ秀夫", "type": "経営・事業", "desc": "Digitalは手段で、Transformation（X）の先にVISIONがある、という整理。", "img": "img/f78.jpg", "order": 25, "tag": ""}, {"id": "f123", "name": "垂直×水平思考", "st": "k", "orig": "思考方法 > 垂直思考", "type": "思考法", "desc": "現状を中心に、縦は「問題の本質 ↔ 最大の価値」（垂直思考）、横は「原体験 ↔ 理想」（水平思考）。", "img": "img/f123.jpg", "order": 26, "tag": ""}, {"id": "f2", "name": "思考の羅針盤", "st": "p", "orig": "Frame 38", "type": "思考法", "desc": "事実を中心に、概念化・仮説・ロジカル・批判的・本質・累積・そもそも・文脈の8つの思考を配置。四隅はTEN・VISION・深い原体験・MISSION。", "img": "img/f2.jpg", "order": 27, "tag": ""}, {"id": "f117", "name": "本質リンク・マップ", "st": "p", "orig": "New frame", "type": "思考法", "desc": "言葉を東洋／西洋・漢学／英語・語源に分けて本質までたどり、その共通の本質で他の分野とつなぐ。", "img": "img/f117.jpg", "order": 28, "tag": ""}, {"id": "f139", "name": "人の成長モデル（螺旋型）", "st": "k", "orig": "人の成長／New frame", "type": "成長・心理", "desc": "時間(Z)＝成長の振り幅(r)×回数(n)。ポジとネガを行き来しながら、貝殻のような螺旋で成長していく。", "img": "img/f139.jpg", "order": 29, "tag": ""}, {"id": "f137", "name": "人が動く4つのギャップ", "st": "k", "orig": "", "type": "成長・心理", "desc": "現状・理想・問題・最悪の4点の間にあるギャップが、人を動かす動機になる。", "img": "img/f137.jpg", "order": 30, "tag": ""}, {"id": "f22", "name": "知の自己組織化", "st": "p", "orig": "フレーム 7", "type": "成長・心理", "desc": "知的欲求→興味関心→体験や知識のインプット→複雑系→統合（自己組織化）を経て、共通項・新しい複雑化・無意識へ進む。", "img": "img/f22.jpg", "order": 31, "tag": ""}, {"id": "f87", "name": "記憶と内的動機モデル", "st": "p", "orig": "Frame 2", "type": "成長・心理", "desc": "感覚・短期・長期記憶と、記銘・保持・想起の流れ。原体験を言語化し、独自の価値を定義し、好きな手段で発信する。", "img": "img/f87.jpg", "order": 32, "tag": ""}, {"id": "f129", "name": "自己組織化モデル", "st": "k", "orig": "", "type": "概念・世界観", "desc": "内部エネルギー→温度→複雑系→カオス→自己組織化／協同現象／形骸化→消滅。熱量拡散の図（フレーム 6）もここにまとめた。", "img": "img/f129.jpg", "order": 33, "tag": ""}, {"id": "f132", "name": "エントロピーの崩壊", "st": "k", "orig": "", "type": "概念・世界観", "desc": "平衡（静的）と非平衡（動的）。秩序→複雑系→ランダム（エントロピー＝崩壊）の流れと、自然界の4つの力＝自己組織化。", "img": "img/f132.jpg", "order": 34, "tag": ""}, {"id": "f56", "name": "メタ化する世界", "st": "k", "orig": "進化＝メタ化する", "type": "概念・世界観", "desc": "個人→チーム→村→都市→国→仮想空間と、上の階層へメタ化していく進化のモデル。", "img": "img/f56.jpg", "order": 35, "tag": ""}, {"id": "f58", "name": "主観のメタ化（共通概念化）", "st": "k", "orig": "メタ化による共通概念化", "type": "概念・世界観", "desc": "主観をぶつけ合って話が進まない2人の個人が、メタ（超える）＝抽象化によって共通の概念を持てるようになる。", "img": "img/f58.jpg", "order": 36, "tag": ""}, {"id": "f6", "name": "縁起モデル", "st": "p", "orig": "Frame 35", "type": "概念・世界観", "desc": "縁起・空・可能性分布・相互作用といった考え方で、ランダムでカオスな「クリエイティブ」な空間を説明する図。", "img": "img/f6.jpg", "order": 37, "tag": ""}, {"id": "f116", "name": "事の葉", "st": "k", "orig": "", "type": "言語・学習", "desc": "「言葉」を中心に、漢字の成り立ち・語源・英語の対応を樹形や星座のようにつないでいく。", "img": "img/f116.jpg", "order": 38, "tag": ""}, {"id": "f142", "name": "英文構造マップ", "st": "p", "orig": "New frame", "type": "言語・学習", "desc": "時制（Did〜Will Do）と、Subject（主観）–Verb–Object（客観）の関係で英文を図にしたもの。", "img": "img/f142.jpg", "order": 39, "tag": ""}, {"id": "c37", "name": "ブランド戦略MAP（CBO講座版）", "st": "k", "orig": "スライド37「ブランド戦略MAP」", "type": "ブランド戦略", "desc": "WHY・HOW・WHAT・WHOの4列 × サービス・ブランド・CEO個人の3段を、①〜⑫の順に埋めるワークシート。課題解決・コミュニケーション・ストーリーの3つが成り立っているかを確かめる。", "img": "img/c37.jpg", "order": 42, "tag": "CBO"}, {"id": "c12", "name": "ブランディング実行ロードマップ", "st": "p", "orig": "スライド12（181も同じ）", "type": "ブランド戦略", "desc": "SI・BI・CI（法人）・CI（CEO）の4層 × MI・VI・BX・HR・PRに、インナーブランディング（3〜6ヶ月）→アウターブランディングの順で、やる事（言語化・ビジュアル・体験・仕組み化・VISION）を割り当てる表。", "img": "img/c12.jpg", "order": 43, "tag": "CBO, 原体験ドリブン"}, {"id": "c176", "name": "BRAND STRATEGY MAP 1.1「ブランド体験」", "st": "k", "orig": "スライド176", "type": "ブランド戦略", "desc": "WHY（原体験）から思い・独自の価値・ブランド体験を経て、to C／to B／to 社会へ広がる流れを、SI・BI・CI × MI・BX・PRの格子に描く。", "img": "img/c176.jpg", "order": 44, "tag": "CBO"}, {"id": "c177", "name": "アイデンティティ（非言語）がどれくらい持つか", "st": "k", "orig": "スライド177", "type": "ブランド戦略", "desc": "キャンペーン → SI（サービス）→ BI（ブランド）→ CI（コーポレート）の順に、アイデンティティが続く期間が長くなることを示す図。", "img": "img/c177.jpg", "order": 45, "tag": "CBO, 原体験ドリブン"}, {"id": "c178", "name": "SI→BI→VISIONの成長曲線", "st": "p", "orig": "スライド178（POSITION）", "type": "ブランド戦略", "desc": "認知・体験（SI）から、拡大・融合を経てブランド（BI）、VISION POSITIONへ至る成長カーブを、3ヶ月〜5年の時間軸に描く。", "img": "img/c178.jpg", "order": 46, "tag": "CBO"}, {"id": "c400", "name": "SI・BI・CIの進化マップ", "st": "p", "orig": "スライド400（185・221も同系統）", "type": "ブランド戦略", "desc": "時間軸 × 抽象度の上に、SIはproduct→差別化→コミュニケーション→自己実現、BIは思想への共感→独自の価値→コミュニティ→共同実現者、CIはMIND→CORE VALUE→社員→VISION実現の1.0〜4.0を並べる。上がMARKETING、下がBRANDING。", "img": "img/c400.jpg", "order": 47, "tag": "CBO, 原体験ドリブン"}, {"id": "c324", "name": "ブランド・アイソメトリック・マップ", "st": "p", "orig": "スライド324", "type": "ブランド戦略", "desc": "PI（CEO）・CI・BI・SIとMI・BX・VI・PRを斜めの格子に置き、to Me〜to 社会問題に向けて、世界観の言語化→ブランド体験→イメージの統合→コミュニケーションのSTEPでそろえていく。", "img": "img/c324.jpg", "order": 48, "tag": "CBO"}, {"id": "c538", "name": "ブランドができるプロセス", "st": "k", "orig": "スライド538", "type": "ブランド戦略", "desc": "広告で知った内容（認知）と、実際の体験が一致すると信頼が生まれ、口コミになる。ブランド＝認知と体験の一致。", "img": "img/c538.jpg", "order": 49, "tag": "CBO"}, {"id": "c565", "name": "CI（企業活動の統一）ピラミッド", "st": "k", "orig": "スライド565「CI(企業活動の統一)」", "type": "ブランド戦略", "desc": "思い→MISSION→VISION→PHILOSOPHYまでを概念（BRANDING）、その下の実行計画を戦略（MARKETING）として積み上げるピラミッド。", "img": "img/c565.jpg", "order": 50, "tag": "CBO"}, {"id": "c374", "name": "PUBLIC RELATIONS（関係者の定義）", "st": "k", "orig": "スライド374", "type": "ブランド戦略", "desc": "MR・IR・GR・ER・JR・CR・ARなど、企業と社会のすべての関係者を洗い出し、どういう関係性を築くかを定義する表。", "img": "img/c374.jpg", "order": 51, "tag": "CBO"}, {"id": "c951", "name": "GRAND DESIGN", "st": "k", "orig": "スライド951（154の社会の目線シートも同系統）", "type": "ブランド戦略", "desc": "現状（INPUT）→BRAND→理想（OUTPUT）と、問題（INSIGHT）→ISSUE→社会問題（SOCIAL）を上下に、WHY・MIND・CORE VALUE・理念・VISIONを横一線に並べる全体設計シート（例：「作る人を増やす」）。", "img": "img/c951.jpg", "order": 52, "tag": "CBO"}, {"id": "c68", "name": "最大の提供価値の階段", "st": "p", "orig": "スライド68「『チカイケ秀夫』の最大の提供価値」", "type": "ブランド戦略", "desc": "手段（聞く・デザイン・まとめる）から、相手の価値を定義できる→問題の本質を見つけられる→ヒアリングから問題を解決するブランディングまで、どんな価値が生まれるかを階段で示す。", "img": "img/c68.jpg", "order": 53, "tag": "CBO"}, {"id": "c19", "name": "「個人の問題」を「社会問題」にスケールさせる", "st": "k", "orig": "スライド19", "type": "原体験・ストーリー", "desc": "①FIRST CUSTOMER→②問題の深掘り→③問題の本質→④価値観の逆転→⑤問題が解決した状態→⑥CUSTOMERへと、V字で個人の問題を社会の問題に広げる（例：補聴器＝障がい→メガネ）。", "img": "img/c19.jpg", "order": 54, "tag": "CBO, 原体験ドリブン"}, {"id": "c18", "name": "原風景と理念のベン図", "st": "p", "orig": "スライド18（120も同系統）", "type": "原体験・ストーリー", "desc": "原体験・原風景から生まれた違和感を起点に、「自分が見たい世界」と「見たくない世界」の重なりに理念を置く。美しい／美しくない原風景の版もここにまとめた。", "img": "img/c18.jpg", "order": 55, "tag": "CBO"}, {"id": "c116", "name": "ストーリー化について", "st": "k", "orig": "スライド116（115「原体験＝WHY YOU」も同系統）", "type": "原体験・ストーリー", "desc": "過去（無意識）の原点から現在（意識）までWHYを深掘りし、逆に過去の原体験→今やっている事→未来やりたい事とたどると、ストーリーになる。", "img": "img/c116.jpg", "order": 56, "tag": "CBO, 原体験ドリブン"}, {"id": "c51", "name": "原体験ジャーニーシート", "st": "k", "orig": "スライド51", "type": "原体験・ストーリー", "desc": "幼少期から現在までの原体験を時系列に書き出し、WHY（過去）とVALUE（価値観）をつなげる価値観ワークのシート。", "img": "img/c51.jpg", "order": 57, "tag": "CBO, 原体験ドリブン"}, {"id": "c139", "name": "ストーリーとしてつくるMVV 7つの質問", "st": "k", "orig": "スライド139（15も同じ）", "type": "原体験・ストーリー", "desc": "IDENTITY（思い）→WHY（原体験）→ISSUE（問題の本質）→MISSION→VISION→PHILOSOPHY（理念）→CORE VALUEの7問で、MVVをストーリーとして組み立てる。", "img": "img/c139.jpg", "order": 58, "tag": "CBO"}, {"id": "c477", "name": "MVV生成マップ", "st": "p", "orig": "スライド477", "type": "原体験・ストーリー", "desc": "原体験→思い→問題の本質→ミッション、思い×本当の顧客→ビジョン、ブランド（絶対的な価値）と理念の関係を、「原体験の深さ＝思いの厚み」などの式で結ぶ。", "img": "img/c477.jpg", "order": 59, "tag": "CBO, 原体験ドリブン"}, {"id": "c573", "name": "私たちの歩く道", "st": "k", "orig": "スライド573", "type": "組織・カルチャー", "desc": "思い・原体験・解決する課題・VISION・ゴール・理念・目指す人物像・CORE VALUE・VALUE・判断基準・行動規範を一続きの問いにした、カルチャーブック型のMVV。", "img": "img/c573.jpg", "order": 60, "tag": "CBO"}, {"id": "c431", "name": "法人格（コーポレート・アイデンティティ）", "st": "k", "orig": "スライド431", "type": "組織・カルチャー", "desc": "理念→独自の価値（らしさ）→らしい／らしくない→バリュー→カルチャーと積み上げ、「自分たちは何者か」と「どこを目指すのか」をつなぐピラミッド。", "img": "img/c431.jpg", "order": 61, "tag": "CBO"}, {"id": "c362", "name": "ブランド・リレーションズ・サークル", "st": "p", "orig": "スライド362", "type": "組織・カルチャー", "desc": "BRANDを中心に、社員（エンプロイー）・採用候補者（キャンディデート）・退職者（アルムナイ）とのリレーションズを置き、HRとPRでSERVICE・VISION・WHY・MISSIONの4象限につなぐ。", "img": "img/c362.jpg", "order": 62, "tag": "CBO"}, {"id": "c448", "name": "スタートアップのための制度設計", "st": "k", "orig": "スライド448", "type": "組織・カルチャー", "desc": "成長／安心 × 時間／予算の4象限に、新規事業会議・キャリアパス・研修・社員旅行などの制度を配置し、真ん中の「企業らしさ」から設計する。", "img": "img/c448.jpg", "order": 63, "tag": "CBO"}, {"id": "c693", "name": "ベンチャー企業は『挑戦』", "st": "k", "orig": "スライド693", "type": "組織・カルチャー", "desc": "挑戦できる／できない × 不安／安心の4象限で、やりがい・安心・無関心（25%）・高いパフォーマンス（3%）を示し、無関心からやりがいへ動かす。", "img": "img/c693.jpg", "order": 64, "tag": "CBO"}, {"id": "c156", "name": "今の現在地と目標を知る", "st": "k", "orig": "スライド156（226も同系統）", "type": "経営・事業", "desc": "プレシード〜上場・VISIONで現在地を確かめ、①「原体験×思い×独自の価値×サービス」でCI・CI・BI・SIをそろえ、②MI→VI→BX→PRのプロセスを通し、③INPUT／PROCESS／OUTPUTで自分の勝ちパターンをつくる。", "img": "img/c156.jpg", "order": 65, "tag": "CBO, 原体験ドリブン"}, {"id": "c338", "name": "売上と人件費の構造図", "st": "p", "orig": "スライド338（330も同系統）", "type": "経営・事業", "desc": "売上→付加価値→営業利益→労働分配率→給料原資→1人当たり人件費へと分解し、量×単価で企業目線と社員目線をつなぐ。CEOに最初に確認する数字つき。", "img": "img/c338.jpg", "order": 66, "tag": "CBO"}, {"id": "c222", "name": "経営の全体設計図（CEO・CHRO・CSO）", "st": "p", "orig": "スライド222", "type": "経営・事業", "desc": "CEOを頂点に、理念・採用・評価などをCHRO（人事）とCSO（戦略）に振り分け、STRATEGYとSUSTAINABILITYの両面から経営を設計する図。", "img": "img/c222.jpg", "order": 67, "tag": "CBO"}, {"id": "c467", "name": "社外CBOサービス", "st": "k", "orig": "スライド467", "type": "経営・事業", "desc": "CI策定（理念・VISION・MISSION・VALUE）を頂点に、人事戦略策定・ブランド（独自の価値）・経営戦略策定・VI・BI（カルチャー）を三角形に配置した、CBOの提供メニュー。", "img": "img/c467.jpg", "order": 68, "tag": "CBO"}, {"id": "c41", "name": "個人が法人化する戦略（名前）", "st": "k", "orig": "スライド41「個人が法人化する戦略について。『名前』」", "type": "経営・事業", "desc": "個人の名前にぶら下がる手段・アセットを、アーティスト／クリエイターから法人化し、事業①②③とto B／to C／to 社会・世界の問題に結び直す。", "img": "img/c41.jpg", "order": 69, "tag": "CBO"}, {"id": "c752", "name": "儲かるポジション・マップ", "st": "p", "orig": "スライド752", "type": "経営・事業", "desc": "「いくらやっても儲からない」（縮小市場×競合が多い）、「圧倒的なポジション」（成長市場×競合が少ない×独自の価値）、そこに単価の高さを掛けた「やればやるほど儲かるポジション」を区別し、VISION POSITIONへ向かう。", "img": "img/c752.jpg", "order": 70, "tag": "CBO"}, {"id": "c950", "name": "ビジネスの木", "st": "p", "orig": "スライド950（WAY MANAGEMENT）", "type": "経営・事業", "desc": "SEED（思い）・BACKGROUND（原体験）を根、STARTUP（リソース）を幹に、FIRST MARKET・PRODUCT・MASTER MARKET・WHO・VISIONを枝と実で描くシート。", "img": "img/c950.jpg", "order": 71, "tag": "CBO"}, {"id": "c415", "name": "FOCUS", "st": "k", "orig": "スライド415「4-1.FOCUS」（959も同じ）", "type": "経営・事業", "desc": "問い（何をすべきか）→手段→成果（何ができたか）の六角形で、廃棄・機会・集中・目標・貢献・価値・ナレッジを整理し、やるべきことに集中する。", "img": "img/c415.jpg", "order": 72, "tag": "CBO"}, {"id": "c523", "name": "バリューピラミッド", "st": "k", "orig": "スライド523（972も同じ）", "type": "経営・事業", "desc": "未認知からTOUCH POINT→LIKE→LOVE→¥→LIFEへ。PRODUCT（提供できる手段）とCUSTOMER（相手が感じたい価値）を左右に並べ、問題の深さと関係の長さで顧客を育てる。", "img": "img/c523.jpg", "order": 73, "tag": "CBO"}, {"id": "c161", "name": "スタートアップのサービスのレベル", "st": "k", "orig": "スライド161（21も同系統）", "type": "経営・事業", "desc": "手段レベル①個人の課題解決→②個人の生活→③人々の生活→④市場→⑤社会→⑥時代を変えるサービスへと上がる階段。問題レベルと対にした版もここにまとめた。", "img": "img/c161.jpg", "order": 74, "tag": "CBO"}, {"id": "c98", "name": "現状と課題と在りたい姿シート", "st": "k", "orig": "スライド98（109「現状と課題と在りたい姿ワーク」）", "type": "経営・事業", "desc": "現状・課題・原体験・関係者（社外／社内）・在りたい姿を1枚の表に書き出す、CBO 1on1用のワークシート。", "img": "img/c98.jpg", "order": 75, "tag": "CBO"}, {"id": "c100", "name": "CEOの頭の中のレイヤー分け", "st": "p", "orig": "スライド100", "type": "経営・事業", "desc": "CEOの頭の中で抽象度の違う戦略・経営・作戦・戦術がごちゃごちゃになっているのを、CEO（個人格）・経営（法人格）・戦略（事業）・作戦・戦術のレイヤーに分ける。", "img": "img/c100.jpg", "order": 76, "tag": "CBO"}, {"id": "c439", "name": "なぜの深掘りについて", "st": "k", "orig": "スライド439（26のなぜなぜ階段も同系統）", "type": "思考法", "desc": "WHY#1〜#20を、仮説と検証で往復しながら本質へ絞り込む砂時計型の図。", "img": "img/c439.jpg", "order": 77, "tag": "CBO"}, {"id": "c235", "name": "意識×時間軸×抽象度×影響度マップ", "st": "p", "orig": "スライド235（379の白紙版も同系統）", "type": "思考法", "desc": "意識（HOW・手段）から無意識（WHY・原体験）へWHYを掘るほど、時間軸は長期に、影響度は個人から社会に、抽象度は高くなることを示す。", "img": "img/c235.jpg", "order": 78, "tag": "CBO, 原体験ドリブン"}, {"id": "c731", "name": "価値のダイヤモンド", "st": "p", "orig": "スライド731（729も同じ）", "type": "思考法", "desc": "手段のレベル・問題の深さのレベル・実現する社会のレベル・社会問題の深さのレベルを4辺に取り、存在価値・本質的価値・絶対的価値・実現価値の真ん中に「中心価値」を探す格子。", "img": "img/c731.jpg", "order": 79, "tag": "CBO"}, {"id": "c168", "name": "ユートピア／デストピア・マップ", "st": "p", "orig": "スライド168（171・27も同系統）", "type": "思考法", "desc": "問題を放置した先の「最悪の社会（デストピア）」と、問題の本質を解いた先の「理想の社会（ユートピア）」を対にして、手段＝ミッションの位置を決める。", "img": "img/c168.jpg", "order": 80, "tag": "CBO"}, {"id": "g181", "name": "原体験ドリブン（全体図）", "st": "k", "orig": "スライド181「原体験ドリブン」（182も同じ）", "type": "原体験・ストーリー", "desc": "自分の原体験を元に、価値観で判断する。無意識（内的動機）の意識化 → 熱量が高い状態での発信＝行動 → 繰り返して定着化 → 未来の解像度を上げてVISIONに近づく、の流れ。体験・事実・感情が重なる「熱」が再現性の源になる。", "img": "img/g181.jpg", "order": 81, "tag": "原体験ドリブン"}, {"id": "g340", "name": "原体験×手段＝特別な手段", "st": "p", "orig": "スライド340（241『原体験』の定義・335・502も同系統）", "type": "原体験・ストーリー", "desc": "その人には「普通」でも他人からは「特別」に見える体験＝原体験。原体験（WHY）×手段（HOW）が「あなたでしかできない特別な手段」になる。手段×興味（WHAT）×原体験の掛け算版もここにまとめた。", "img": "img/g340.jpg", "order": 82, "tag": "原体験ドリブン"}, {"id": "g220", "name": "自分の原点を知る（点・線・面）", "st": "p", "orig": "スライド220", "type": "原体験・ストーリー", "desc": "1）点＝自分の原点を知る → 2）線＝自分のブレない軸をつくる → 3）面＝世界を拡張する、の3段階。", "img": "img/g220.jpg", "order": 83, "tag": "原体験ドリブン"}, {"id": "g238", "name": "振り返りの価値観ワーク", "st": "p", "orig": "スライド238「原体験 振り返りワーク」（44・46・121・131・357・359・361・389・421も同系統）", "type": "原体験・ストーリー", "desc": "原体験 → 大人になった自分から過去の自分へのアドバイス → 価値観（思い）→ 手段 → 笑顔にしたい人（過去の自分と同じ環境の人）とつなぎ、ブレない軸をつくる。", "img": "img/g238.jpg", "order": 84, "tag": "原体験ドリブン"}, {"id": "g30", "name": "原体験→価値観の深掘り", "st": "p", "orig": "スライド30（31・32・47も同系統）", "type": "原体験・ストーリー", "desc": "原体験から価値観を取り出す。外的刺激に対して、原体験がある人は価値観で判断し、ない人は外的刺激に流される。思い・独自の価値観・言語化へつなぐ。", "img": "img/g30.jpg", "order": 85, "tag": "原体験ドリブン"}, {"id": "g26", "name": "バイブス（心が震えて伝わる）", "st": "p", "orig": "スライド26（27も同系統）", "type": "原体験・ストーリー", "desc": "自分の心（頭・心・体）が震えると、相手の心も同じ部分が震える。思い・熱量・行動の3つがそろうと伝わる。", "img": "img/g26.jpg", "order": 86, "tag": "原体験ドリブン"}, {"id": "g61", "name": "熱量×持続的×影響", "st": "p", "orig": "スライド61", "type": "原体験・ストーリー", "desc": "①自分独自の価値を発揮している ②人に熱量が伝わる ③時間を忘れてできる、の3つがそろう状態＝『熱量』×『持続的』×『影響』。", "img": "img/g61.jpg", "order": 87, "tag": "原体験ドリブン"}, {"id": "g165", "name": "ヒーロー・ジャーニー", "st": "k", "orig": "スライド165", "type": "原体験・ストーリー", "desc": "平凡な日常 → 非日常への誘い → … → 最大のチャレンジ → 勝利 → 帰路 → 復活 → 日常への帰還、の12段階で自分の物語を描く。", "img": "img/g165.jpg", "order": 88, "tag": "原体験ドリブン"}, {"id": "g343", "name": "原体験ジャーニーの4ステージ", "st": "p", "orig": "スライド343「原体験ジャーニー」", "type": "原体験・ストーリー", "desc": "STAGE1（日常→課題→原体験の深掘り→理念がわかる）→ STAGE2（仲間を見つけて課題に挑む）→ STAGE3（強敵・危機・挫折から原体験に立ち戻る）→ STAGE4（最後の試練→報酬→日常へ）とたどる。", "img": "img/g343.jpg", "order": 89, "tag": "原体験ドリブン"}, {"id": "g280", "name": "テーマ別原体験ジャーニー", "st": "p", "orig": "スライド280「『恋愛』原体験ジャーニー」（278・281〜283・287・423・426・468も同系統）", "type": "原体験・ストーリー", "desc": "就活・恋愛・カップルなど、テーマごとに問いを変えて、過去（無意識）から現在（意識）まで原体験をたどるワークシート。", "img": "img/g280.jpg", "order": 90, "tag": "原体験ドリブン"}, {"id": "g285", "name": "原点・ズレ・ネジレ・コジレ", "st": "p", "orig": "スライド285", "type": "原体験・ストーリー", "desc": "原点から時間がたつにつれて、ズレ → ネジレ → コジレと絡まっていく体験を、現在から1つ1つ紐解いていく。", "img": "img/g285.jpg", "order": 91, "tag": "原体験ドリブン"}, {"id": "g207", "name": "原体験ができる仕組み（神経細胞となぜ）", "st": "p", "orig": "スライド207「『原体験ジャーニー』」（208・209も同系統）", "type": "成長・心理", "desc": "いきなり過去ではなく、今の価値観から「なぜ？」をシナプスのように1つ1つさかのぼり、ストレス体験で生まれた内的動機の原体験にたどり着く。", "img": "img/g207.jpg", "order": 92, "tag": "原体験ドリブン"}, {"id": "g14", "name": "原体験の4つの感情", "st": "p", "orig": "スライド14「原体験＝体験＋感情→行動」", "type": "成長・心理", "desc": "にこにこ（嬉しい）・イライラ（ストレス）・しくしく（悲しい）・ぷんぷん（怒り）の4つの体験と、それぞれの脳内ホルモンと行動の傾向を整理する。", "img": "img/g14.jpg", "order": 93, "tag": "原体験ドリブン"}, {"id": "g12", "name": "自己肯定感のコップ", "st": "p", "orig": "スライド12（20も同系統）", "type": "成長・心理", "desc": "幼児期・学生・社会人の「なぜ」と承認欲求を水のたまったコップにたとえ、自己肯定感がある状態とない状態を比べる。", "img": "img/g12.jpg", "order": 94, "tag": "原体験ドリブン"}, {"id": "g16", "name": "愛着体験と大人", "st": "p", "orig": "スライド16（15・17・18も同系統）", "type": "成長・心理", "desc": "愛着体験がある人は大人になって愛を受け取れ、ない人は受け取れない。愛着体験の有無が、大人になってからの関係性にどう影響するかを示す。", "img": "img/g16.jpg", "order": 95, "tag": "原体験ドリブン"}, {"id": "g23", "name": "非依存関係1on1", "st": "k", "orig": "スライド23「非依存関係1on1について」（24も同系統）", "type": "成長・心理", "desc": "「あなたはどう感じた？」を軸に、自分で考える → 行動する → 体験する → 気づく、の循環を相手の中で回す。アドバイスや指示はNG。感情の未消化や自己肯定感の低さが依存・共依存を生む。", "img": "img/g23.jpg", "order": 96, "tag": "原体験ドリブン"}, {"id": "g78", "name": "モチベーションの深さ", "st": "p", "orig": "スライド78", "type": "成長・心理", "desc": "浅い順に、FASHION（かっこいいからやる）→ TENSION（なんとなくやる）→ MOTIVATION（内発的動機で動く）→ MISSION（命が続く限りやる）。深いほど過去のWHYから未来のMISSIONまで続く。", "img": "img/g78.jpg", "order": 97, "tag": "原体験ドリブン"}, {"id": "g88", "name": "自己分析＝車の整備", "st": "p", "orig": "スライド88（87・89〜107も同系統）", "type": "成長・心理", "desc": "内的動機をエンジン、火がつくキッカケをキー、軸をアクセルと車軸、安定して走る条件をタイヤにたとえ、誰とどこまで行きたいかで自己分析を整える。", "img": "img/g88.jpg", "order": 98, "tag": "原体験ドリブン"}, {"id": "g158", "name": "Identification（同一である事の証明）", "st": "k", "orig": "スライド158（153・162も同系統）", "type": "成長・心理", "desc": "唯我（id）→ 本来の自我 → 自と我 → 防衛機制 → 外部 → 自己実現 → 自己超越の流れで、自分が自分であることを証明していく。", "img": "img/g158.jpg", "order": 99, "tag": "原体験ドリブン"}, {"id": "g161", "name": "自分の自我の凸凹を知る", "st": "k", "orig": "スライド161（194・195も同系統）", "type": "成長・心理", "desc": "0才（0ベース）から3才（自我）までに、興味・好奇心、外部刺激、欲求と抑圧が重なって自我の凸凹ができ、「人に与えられるもの」と「人に求めるもの」が生まれる。", "img": "img/g161.jpg", "order": 100, "tag": "原体験ドリブン"}, {"id": "g197", "name": "抑圧と熱量", "st": "p", "orig": "スライド197（198も同系統）", "type": "成長・心理", "desc": "0〜3才から今までの過去の抑圧期の抑圧（深さ×長さ）が、熱量（強さ×持続性）に変わる。", "img": "img/g197.jpg", "order": 101, "tag": "原体験ドリブン"}, {"id": "g296", "name": "過不足の体験（自分＝原体験＋未来）", "st": "p", "orig": "スライド296（298も同系統）", "type": "成長・心理", "desc": "現在の自分は、過不足の体験＝原体験（無意識）と、過不足を埋める体験＝未来でできている。", "img": "img/g296.jpg", "order": 102, "tag": "原体験ドリブン"}, {"id": "g315", "name": "原体験の進化サイクル", "st": "p", "orig": "スライド315", "type": "成長・心理", "desc": "①発信 → ②行動 → ③新しい体験（過不足を埋める）→ ④原体験の意識化 → ⑤原体験の強化、と回ることで現在が更新されていく。", "img": "img/g315.jpg", "order": 103, "tag": "原体験ドリブン"}, {"id": "g320", "name": "体験と原体験の違い", "st": "k", "orig": "スライド320「『原体験』の違い」（321・369・380も同系統）", "type": "成長・心理", "desc": "興味・好奇心 → 行動 → 機会の階段を上るほど、体験（ナレッジ）と原体験（理由）が純資産のように積み上がり、「機会にチャレンジしやすい」状態になる。", "img": "img/g320.jpg", "order": 104, "tag": "原体験ドリブン"}, {"id": "g459", "name": "キーワードと対応方法（パンドラの箱・仔象の鎖ほか）", "st": "p", "orig": "スライド459（458・460〜465も同系統）", "type": "成長・心理", "desc": "パンドラの箱（ツラい体験の先に残る希望）、仔象の鎖（固定観念）、幼少期の家族との関係性など、深掘りで出てくるキーワードと、それへの向き合い方。", "img": "img/g459.jpg", "order": 105, "tag": "原体験ドリブン"}, {"id": "g481", "name": "BE CAUSE（不安と安心のWHY）", "st": "p", "orig": "スライド481（169も同系統）", "type": "成長・心理", "desc": "原体験がないと未来（他人）からの「なぜ」に不安を感じ、原体験があると「BE CAUSE（だから）」と安心して答えられる。", "img": "img/g481.jpg", "order": 106, "tag": "原体験ドリブン"}, {"id": "g497", "name": "意識と無意識の割合（脳の氷山）", "st": "p", "orig": "スライド497（39・40・492〜501も同系統）", "type": "成長・心理", "desc": "外的刺激から行動までの間で、意識はごく一部、大部分は無意識（原体験）が動かしている。IDENTITY（意思）とVISION（意志）をつなぐのは無意識の原体験。", "img": "img/g497.jpg", "order": 107, "tag": "原体験ドリブン"}, {"id": "g529", "name": "原体験と脳の仕組み", "st": "p", "orig": "スライド529（523〜559も同系統）", "type": "成長・心理", "desc": "前頭葉・ドーパミン・扁桃体・海馬・辺縁系など脳の部位と、内的動機・感情・記憶の関係から、原体験が行動を生む仕組みを説明する。", "img": "img/g529.jpg", "order": 108, "tag": "原体験ドリブン"}, {"id": "g117", "name": "なぜの原点をさかのぼる旅", "st": "p", "orig": "スライド117「時間軸(なぜの回数)×解像度(質問の数)」", "type": "思考法", "desc": "現在から「その年齢（学年）のときどうしたか」とさかのぼり、フィルターや防衛機制を越えて0〜3才の本来の自分（id）まで戻る。なぜの回数と質問の数で解像度を上げる。", "img": "img/g117.jpg", "order": 109, "tag": "原体験ドリブン"}, {"id": "g229", "name": "2つの深掘り『なぜ』", "st": "k", "orig": "スライド229（231・236・434・435も同系統）", "type": "思考法", "desc": "現在から「どんな体験？」と無意識へ深く掘る原体験の軸と、「なぜ？」と問題を掘る問題の本質の軸。2つが交わる「原体験×問題の本質」がVISION・MISSIONの源になる。", "img": "img/g229.jpg", "order": 110, "tag": "原体験ドリブン"}, {"id": "g273", "name": "最短で幼少期の原体験へいく方法", "st": "k", "orig": "スライド273（330・332も同系統）", "type": "思考法", "desc": "今やっている事から、社会人 → 大学 → 高校 → 中学 → 小学 → 保育園 → 3才の扉とさかのぼり、親や兄弟との原体験へ広げる。", "img": "img/g273.jpg", "order": 111, "tag": "原体験ドリブン"}, {"id": "g299", "name": "現状から見た過去と未来のダイヤモンド", "st": "p", "orig": "スライド299（300・302・306も同系統）", "type": "思考法", "desc": "現状を中心に、左に原体験・本来のある姿・最大の価値・問題の本質、右に未来・在りたい姿・理想の社会・社会問題を置き、開放／抑圧、ユートピア／デストピアへの分かれ道を描く。", "img": "img/g299.jpg", "order": 112, "tag": "原体験ドリブン"}, {"id": "g310", "name": "無意識・意識・未意識", "st": "p", "orig": "スライド310", "type": "思考法", "desc": "過去（無意識）・今（意識）・未来（未意識）が統合された「現在」を中心に、原体験と見たい世界をつなぐ。", "img": "img/g310.jpg", "order": 113, "tag": "原体験ドリブン"}, {"id": "g35", "name": "心象風景の目線", "st": "p", "orig": "スライド35", "type": "思考法", "desc": "過去の目線・今に戻る目線・第三者の目線（主観／観察）を行き来して、心象風景を思い出す。", "img": "img/g35.jpg", "order": 114, "tag": "原体験ドリブン"}, {"id": "g36", "name": "立ち位置／目線（ティーチング・カウンセリング・コーチング）", "st": "k", "orig": "スライド36「立ち位置/目線」（37も同系統）", "type": "思考法", "desc": "過去軸のカウンセリング（マイナス→ゼロ）、未来軸のコーチング（相手の行きたい場所へのサポート）、外から教えるティーチングを、深いWHYとVISIONの間に位置づける。", "img": "img/g36.jpg", "order": 115, "tag": "原体験ドリブン"}, {"id": "g108", "name": "無意識の意識化", "st": "p", "orig": "スライド108（109も同系統）", "type": "思考法", "desc": "自分・相手・意識・無意識の4つの円で、相手との対話を通じて無意識を意識化し、解像度を上げる。", "img": "img/g108.jpg", "order": 116, "tag": "原体験ドリブン"}, {"id": "g390", "name": "意識×無意識・左脳×右脳のヒアリング図", "st": "p", "orig": "スライド390（391〜405も同系統）", "type": "思考法", "desc": "今やっている事 → 理由 → どんな原体験 → 見えた景色 → イメージと、意識から無意識へ、左脳から右脳へ問いを進めるヒアリングの型。", "img": "img/g390.jpg", "order": 117, "tag": "原体験ドリブン"}, {"id": "g455", "name": "深掘りダイブ（世界観の深掘り）", "st": "p", "orig": "スライド455（451・454・456・457も同系統）", "type": "思考法", "desc": "現状（起点）から意識の海に潜り、原体験という宝箱を取りに行く。いきなり海に飛び込むと失敗するので、先に現状の起点をつくる。", "img": "img/g455.jpg", "order": 118, "tag": "原体験ドリブン"}, {"id": "g374", "name": "原体験に関係する概念（純粋経験ほか）", "st": "p", "orig": "スライド374〜378（373「原体験に関係する概念」）", "type": "概念・世界観", "desc": "純粋経験・ペンチメント・リビドー・直接体験・ピークエンドの法則など、原体験を説明する関連概念の一覧。", "img": "img/g374.jpg", "order": 119, "tag": "原体験ドリブン"}, {"id": "g570", "name": "同調圧力と内的動機", "st": "p", "orig": "スライド570（564〜569も同系統）", "type": "組織・カルチャー", "desc": "親・会社・大人からの同調圧力に囲まれると、内的動機がない人は「うつ」になりやすい。内的動機が中心にあると外部要因とバランスがとれ、自分から外部へ影響できる。", "img": "img/g570.jpg", "order": 120, "tag": "原体験ドリブン"}, {"id": "g448", "name": "時代の文脈＝流れを作る", "st": "k", "orig": "スライド448", "type": "経営・事業", "desc": "原体験を起点に、学生・起業家・個人・会社・社会をつなぎ、組織会社 → プロダクト → 思想 → 個人という時代の流れの中で、個人がアイデンティティを持てる在りたい姿へ向かう。", "img": "img/g448.jpg", "order": 121, "tag": "原体験ドリブン"}, {"id": "g2", "name": "笑顔の総数で見る成長ステージ", "st": "p", "orig": "スライド2「今の現在地と目標を知る＝スタートアップ」", "type": "経営・事業", "desc": "原体験・思い・独自の価値観から、顧客検証 → 仕組み → 市場 → ビジョンへ。プレシード〜上場の各段階を「笑顔になる人の総数」とLTV（体験人数×価値の継続期間）で見る。", "img": "img/g2.jpg", "order": 122, "tag": "原体験ドリブン"}, {"id": "g490", "name": "情報価値から体験価値へ", "st": "p", "orig": "スライド490（491も同系統）", "type": "ブランド戦略", "desc": "PROMOTIONは情報（錯覚資産）、BRANDは認知と体験の一致。情報より体感価値が高い状態をつくり、口コミで体験価値を積み上げる。認知＞体験は負の資産になる。", "img": "img/g490.jpg", "order": 123, "tag": "原体験ドリブン"}, {"id": "g485", "name": "原体験バズーカ", "st": "k", "orig": "スライド485（483・484も同系統）", "type": "就活・採用", "desc": "『動機』（原体験＝説得力）→『志』（入社の壁を越える貫通力＝一貫性）→『望』（MISSIONへの巻き込み力＝共感度）。今やっていること×説得力×巻き込み力×一貫性。", "img": "img/g485.jpg", "order": 124, "tag": "原体験ドリブン"}, {"id": "g173", "name": "『志望動機』の本質", "st": "k", "orig": "スライド173（326も同系統）", "type": "就活・採用", "desc": "原体験（WHY）→ 動機、現状（STATUS）→ 志（IDENTITY）、VISION → 望。問題の本質（ISSUE）と使命（MISSION）をつなぐ横軸で志望動機を組み立てる。", "img": "img/g173.jpg", "order": 125, "tag": "原体験ドリブン"}, {"id": "g175", "name": "志望動機の耐久年数", "st": "k", "orig": "スライド175（381も同系統）", "type": "就活・採用", "desc": "興味関心だけのSI（3年）、儲かりそうなBI（10年）、強い原体験からのCI（100年）と、PI→SI→BI→CIで志望動機がどれくらい続くかを比べる。", "img": "img/g175.jpg", "order": 126, "tag": "原体験ドリブン"}, {"id": "g137", "name": "志望動機の選ばれ方", "st": "p", "orig": "スライド137（138も同系統）", "type": "就活・採用", "desc": "同じ機会があったときAさんとBさんどちらを選ぶか。原体験・興味好奇心 → 行動 → 機会の流れがある人は、企業内でも内的動機で主体性を持って動ける。", "img": "img/g137.jpg", "order": 127, "tag": "原体験ドリブン"}, {"id": "g140", "name": "なんちゃって原体験の弊害", "st": "k", "orig": "スライド140（141・142も同系統）", "type": "就活・採用", "desc": "エントリーシートのために浅い原体験を掘ると、会社ごとに「それっぽい」原体験が増え、自分は本当は何をしたいのか分からなくなる（自己分裂）。", "img": "img/g140.jpg", "order": 128, "tag": "原体験ドリブン"}, {"id": "g8", "name": "就活生の原体験→やりたい事マップ", "st": "p", "orig": "スライド8（119も同じ）", "type": "就活・採用", "desc": "①時間軸（時間軸の深さ）×②問題の深さ×③解像度（5W1H）で、原体験からやりたい事（SI→BI→CI）を具体化し、使命へつなげる。", "img": "img/g8.jpg", "order": 129, "tag": "原体験ドリブン"}, {"id": "g3", "name": "採用×原体験", "st": "p", "orig": "スライド3（148・212も同系統）", "type": "就活・採用", "desc": "学生（自分の原体験は？）→ 採用面接（志望した原体験は？）→ 入社後（希望と配属）を、原体験でつなぐ。", "img": "img/g3.jpg", "order": 130, "tag": "原体験ドリブン"}, {"id": "g433", "name": "原体験ペアワーク", "st": "p", "orig": "スライド433「原体験ワーク」（73・74・221・333・436〜441・449・452も同系統）", "type": "ワークショップ", "desc": "ペアで互いの原体験に潜る型。現在の行動から「いつから？」「なぜ？」とさかのぼって強い原体験へ。聞き役・話し役を分け、傾聴・メモ・待つはDO、主観を入れる・トラウマを無理に掘るはDO NOT。", "img": "img/g433.jpg", "order": 131, "tag": "原体験ドリブン"}, {"id": "g9", "name": "オリジナルワーク設計シート", "st": "p", "orig": "スライド9（10・79・80・82も同系統）", "type": "ワークショップ", "desc": "1）自分の原体験の振り返り → 2）オリジナルワーク設計（テーマ・相手の課題・ワーク・言語化・シェア・フィードバック）→ 3）実施（事前告知・ワーク・宿題・振り返り）で、原体験ワークを自分で設計する。", "img": "img/g9.jpg", "order": 132, "tag": "原体験ドリブン"}, {"id": "g113", "name": "掛け合わせ原体験ワークシート", "st": "p", "orig": "スライド113「【特別ワークシート】ハック思考×原体験ドリブン」（115・118・205・215・217も同系統）", "type": "ワークショップ", "desc": "「ハック思考」「勝てるデザイン」「アートシンキング」「メモの魔力」などの考え方と原体験ドリブンを掛け合わせ、幼少期の風景から自分の常識や違和感を見つけるワークシート。", "img": "img/g113.jpg", "order": 133, "tag": "原体験ドリブン"}, {"id": "g387", "name": "大事にしている価値観ペンタゴン", "st": "p", "orig": "スライド387（385・388・514も同系統）", "type": "ワークショップ", "desc": "五角形のレーダーに、大事にしている価値観（と、したくない事）を書き込むワークシート。", "img": "img/g387.jpg", "order": 134, "tag": "原体験ドリブン"}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const rows=$('rows'),filt=$('filters'),status=$('status');
+const LABEL={k:'既存名',p:'仮名',d:'決定名'};
+let items=DATA.slice();
+let curTag='すべて',cur='すべて',db=null,col=null,assets=null,canWrite=false,editing=null,renaming=null,pending=null;
+
+const imgSrc=v=>{v=String(v||'');if(v.startsWith('asset:'))return '/_blob/'+encodeURIComponent(v.slice(6));if(/^img\/[fcg][\w-]+\.jpg$/.test(v))return v;return ''};
+const tagsOf=d=>String(d.tag||'').split(/[,、，]/).map(x=>x.trim()).filter(Boolean);
+const sorted=()=>items.slice().sort((a,b)=>(a.order??1e9)-(b.order??1e9));
+
+function render(){
+ const every=sorted(),tags=[...new Set(every.flatMap(tagsOf))];
+ if(curTag!=='すべて'&&curTag!=='タグなし'&&!tags.includes(curTag))curTag='すべて';
+ const all=every.filter(d=>curTag==='すべて'||(curTag==='タグなし'?!tagsOf(d).length:tagsOf(d).includes(curTag))),types=[...new Set(all.map(d=>d.type).filter(Boolean))];
+ const tagOpts=['すべて',...tags,...(every.some(d=>!tagsOf(d).length)&&tags.length?['タグなし']:[])];
+ $('tagf').innerHTML=tags.length?'<span class="flab">タグ</span>'+tagOpts.map(t=>`<button aria-pressed="${t===curTag}" data-g="${esc(t)}">${esc(t)}（${t==='すべて'?every.length:t==='タグなし'?every.filter(d=>!tagsOf(d).length).length:every.filter(d=>tagsOf(d).includes(t)).length}）</button>`).join(''):'';
+ $('taglist').innerHTML=tags.map(t=>`<option value="${esc(t)}">`).join('');
+ if(cur!=='すべて'&&!types.includes(cur))cur='すべて';
+ filt.innerHTML='<span class="flab">種類</span>'+['すべて',...types].map(t=>`<button aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}（${t==='すべて'?all.length:all.filter(d=>d.type===t).length}）</button>`).join('');
+ $('typelist').innerHTML=types.map(t=>`<option value="${esc(t)}">`).join('');
+ const P=all.filter(d=>d.st==='p').length;
+ $('stats').innerHTML=`<span><b>${all.length}</b>フレームワーク</span><span><b>${types.length}</b>種類</span><span><b>${P}</b>仮名のまま</span>`;
+ rows.innerHTML=all.map((d,i)=>[i+1,d]).filter(([,d])=>cur==='すべて'||d.type===cur).map(([n,d])=>{
+  const src=imgSrc(d.img);
+  const pic=src?`<button class="thumb" data-z="${esc(d.id)}" aria-label="${esc(d.name)}の図を拡大"><img src="${esc(src)}" alt="${esc(d.name)}の図" loading="lazy"></button>`:`<div class="noimg">図なし</div>`;
+  const nm=renaming===d.id?`<p class="name"><input id="rn" value="${esc(d.name)}" maxlength="80" aria-label="新しい名前"></p><button class="icon" data-rs="${esc(d.id)}">保存</button>`:`<p class="name">${esc(d.name)}</p>${canWrite?`<button class="icon" data-rn="${esc(d.id)}" aria-label="${esc(d.name)}の名前を変更">名前を変更</button>`:''}`;
+  return `<tr><td class="no">${n}</td><td class="pic">${pic}</td>
+  <td><div class="namebox">${nm}</div><span class="tag ${esc(d.st)}">${LABEL[d.st]||'既存名'}</span>${d.orig?`<span class="orig">元：${esc(d.orig)}</span>`:''}${canWrite?`<div class="rowedit"><button class="icon" data-ed="${esc(d.id)}">編集</button></div>`:''}</td>
+  <td class="type">${esc(d.type)}${tagsOf(d).map(t=>`<br><span class="tg">#${esc(t)}</span>`).join('')}</td><td class="desc">${esc(d.desc)}</td></tr>`}).join('');
+ if(renaming){const r=$('rn');if(r&&document.activeElement!==r){r.focus();r.select()}}
+}
+
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;render()});
+$('tagf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;curTag=b.dataset.g;cur='すべて';render()});
+
+async function saveDoc(id,data){
+ if(!col)throw new Error('保存先に接続できていません');
+ await col.doc(id).set(data);
+}
+const body=d=>({name:d.name,st:d.st,orig:d.orig||'',type:d.type,desc:d.desc||'',img:d.img||'',order:d.order,tag:d.tag||''});
+
+async function commitRename(id){
+ const d=items.find(x=>x.id===id),v=($('rn')?.value||'').trim();
+ renaming=null;
+ if(!d||!v||v===d.name){render();return}
+ const prev={...d};d.name=v;if(d.st==='p')d.st='d';render();
+ try{await saveDoc(id,body(d));flash('名前を保存しました')}catch(err){Object.assign(d,prev);render();flash('保存できませんでした：'+(err.message||err.code||''))}
+}
+
+rows.addEventListener('click',e=>{
+ const z=e.target.closest('[data-z]'),rn=e.target.closest('[data-rn]'),rs=e.target.closest('[data-rs]'),ed=e.target.closest('[data-ed]');
+ if(z){const d=items.find(x=>x.id===z.dataset.z);$('zimg').src=imgSrc(d.img);$('zimg').alt=d.name;$('zcap').textContent=d.name;try{$('zoom').showModal()}catch(_){}}
+ else if(rn){renaming=rn.dataset.rn;render()}
+ else if(rs){commitRename(rs.dataset.rs)}
+ else if(ed){openEdit(items.find(x=>x.id===ed.dataset.ed))}
+});
+rows.addEventListener('keydown',e=>{if(e.target.id!=='rn')return;if(e.key==='Enter'&&!e.isComposing){e.preventDefault();commitRename(renaming)}if(e.key==='Escape'){renaming=null;render()}});
+$('zclose').addEventListener('click',()=>$('zoom').close());
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
+
+let flashT;function flash(t){status.textContent=t;clearTimeout(flashT);flashT=setTimeout(()=>{status.textContent=canWrite?'変更は自動で保存されます':''},4000)}
+
+function setPreview(file){
+ pending=file||null;const p=$('fprev');
+ if(file){p.src=URL.createObjectURL(file);p.hidden=false;$('droptxt').textContent='この図で保存します（選び直すこともできます）'}
+}
+function openEdit(d){
+ editing=d||null;pending=null;$('ferr').textContent='';$('ffile').value='';
+ $('ftitle').textContent=d?'フレームワークを編集':'フレームワークを追加';
+ $('ftag').value=d?(d.tag||''):(curTag!=='すべて'&&curTag!=='タグなし'?curTag:'');
+ $('fname').value=d?d.name:'';$('ftype').value=d?d.type:(cur!=='すべて'?cur:'');$('fdesc').value=d?d.desc:'';$('forig').value=d?d.orig:'';
+ const st=d?d.st:'d';document.querySelectorAll('input[name=st]').forEach(r=>r.checked=r.value===st);
+ const src=d?imgSrc(d.img):'';$('fprev').hidden=!src;if(src)$('fprev').src=src;
+ $('droptxt').textContent=assets?'図：画像ファイルを選ぶか、この欄をクリックしてから画像を貼り付け（⌘V）':'図の追加はこの表示ではできません（名前と中身は保存できます）';
+ $('ffile').hidden=!assets;$('fdel').hidden=!d;$('fdel').textContent='削除';$('fdel').dataset.armed='';
+ try{$('edit').showModal()}catch(_){}
+ $('fname').focus();
+}
+$('add').addEventListener('click',()=>openEdit(null));
+$('fcancel').addEventListener('click',()=>$('edit').close());
+$('ffile').addEventListener('change',e=>setPreview(e.target.files[0]));
+$('drop').tabIndex=0;
+$('drop').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f&&assets){e.preventDefault();setPreview(f)}});
+$('edit').addEventListener('paste',e=>{if(e.target.closest('input[type=text],textarea'))return;const f=[...(e.clipboardData?.files||[])].find(f=>f.type.startsWith('image/'));if(f&&assets){e.preventDefault();setPreview(f)}});
+
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('fname').value.trim(),type=$('ftype').value.trim();
+ if(!name||!type){$('ferr').textContent='名前と種類を入れてください';return}
+ $('fsave').disabled=true;$('ferr').textContent='保存中…';
+ try{
+  let img=editing?editing.img:'';
+  if(pending&&assets){const a=await assets.upload(pending);img='asset:'+a.id}
+  const maxO=Math.max(0,...items.map(x=>x.order||0));
+  const d={id:editing?editing.id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,type,
+   st:(document.querySelector('input[name=st]:checked')||{}).value||'d',desc:$('fdesc').value.trim(),orig:$('forig').value.trim(),tag:$('ftag').value.trim(),img,order:editing?editing.order:maxO+1};
+  await saveDoc(d.id,body(d));
+  const i=items.findIndex(x=>x.id===d.id);if(i>=0)items[i]=d;else items.push(d);
+  if(!editing)cur='すべて';
+  $('edit').close();render();flash(editing?'変更を保存しました':'「'+name+'」を追加しました');
+ }catch(err){$('ferr').textContent='保存できませんでした：'+(err.message||err.code||'もう一度お試しください')}
+ finally{$('fsave').disabled=false}
+});
+$('fdel').addEventListener('click',async()=>{
+ const b=$('fdel');
+ if(!b.dataset.armed){b.dataset.armed='1';b.textContent='本当に削除する';return}
+ try{await col.doc(editing.id).delete();items=items.filter(x=>x.id!==editing.id);$('edit').close();render();flash('削除しました')}
+ catch(err){$('ferr').textContent='削除できませんでした：'+(err.message||err.code||'')}
+});
+
+render();
+
+status.textContent='';
+}
+</script>
+</body>
+</html>
